@@ -1,9 +1,11 @@
 """
-Daily download of the official MSSS hourly ER files (same source as quebec.ca's
-'Situation dans les urgences' page). Each file is a ROLLING 7-DAY hourly history,
-so one run per day captures everything, and a missed day is covered by the next run.
+Hourly download of the MSSS ER files (same data as the quebec.ca
+'Situation dans les urgences' page). The files are called "7jours" but they
+only hold the current snapshot, one row per facility, so we have to grab
+them every hour or that hour is gone.
 
-Saves raw files to out/<YYYY-MM-DD>/ for upload as a GitHub artifact.
+Saves to out/<YYYY-MM-DD>/<name>_<source>_<HHMM>.csv, then the workflow
+uploads it as an artifact. Repeated snapshots get dropped in merge.py.
 Source 1: msss.gouv.qc.ca direct CSV
 Source 2 (fallback): Données Québec CKAN datastore API (same data, JSON -> CSV)
 No third-party packages needed.
@@ -68,7 +70,8 @@ def from_ckan(resource_id: str) -> bytes:
     return buf.getvalue().encode("utf-8")
 
 def main():
-    day = datetime.now(ZoneInfo("America/Montreal")).date().isoformat()
+    now = datetime.now(ZoneInfo("America/Montreal"))
+    day, hhmm = now.date().isoformat(), now.strftime("%H%M")
     out = Path("out") / day
     out.mkdir(parents=True, exist_ok=True)
     ok = 0
@@ -77,7 +80,7 @@ def main():
         for label, fn, arg in (("msss", from_msss, url), ("donneesquebec", from_ckan, rid)):
             try:
                 data = fn(arg)
-                path = out / f"{name}_{label}.csv"
+                path = out / f"{name}_{label}_{hhmm}.csv"
                 path.write_bytes(data)
                 lines = data.count(b"\n")
                 print(f"  ok via {label}: {len(data):,} bytes, {lines:,} lines -> {path}")

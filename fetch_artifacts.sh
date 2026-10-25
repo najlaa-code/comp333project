@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download every non-expired daily CSV artifact into ./dataset/
+# Pulls every urgences-* artifact that hasn't expired into ./dataset/
 # Needs GitHub CLI (gh auth login). Run from inside the repo clone.
 set -euo pipefail
 mkdir -p dataset && cd dataset
@@ -10,4 +10,4 @@ while read -r id name; do
   unzip -oq "$name.zip" && rm "$name.zip"
   echo "got $name"
 done
-echo "$(ls *.csv | wc -l) daily files in ./dataset"
+echo "$(find . -name '*.csv' | wc -l) CSV files in ./dataset"

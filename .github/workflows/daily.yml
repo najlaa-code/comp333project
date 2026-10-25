@@ -1,0 +1,68 @@
+name: Merge day into one file
+
+on:
+  schedule:
+    - cron: "40 5 * * *"   # 05:40 UTC = 1:40am Montréal (0:40 in winter), after the day is over
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Day to merge (YYYY-MM-DD), leave blank for yesterday"
+        required: false
+
+permissions:
+  actions: write    # to list, download and delete artifacts
+  contents: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      INPUT_DAY: ${{ inputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pandas
+
+      - name: Pick day
+        run: |
+          DAY="$INPUT_DAY"
+          [ -z "$DAY" ] && DAY=$(TZ=America/Montreal date -d yesterday +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+
+      - name: Download the hourly artifacts
+        run: |
+          mkdir -p raw
+          gh api "repos/$REPO/actions/artifacts?per_page=100" --paginate \
+            --jq ".artifacts[] | select(.name | startswith(\"hour-$DAY-\")) | select(.expired | not) | \"\(.id) \(.name)\"" \
+            > list.txt
+          echo "$(wc -l < list.txt) hourly artifacts for $DAY"
+          [ -s list.txt ] || { echo "nothing to merge"; exit 1; }
+          while read -r id name; do
+            mkdir -p "raw/$name"
+            gh api "repos/$REPO/actions/artifacts/$id/zip" > a.zip
+            unzip -oq a.zip -d "raw/$name" && rm a.zip
+          done < list.txt
+
+      - name: Merge
+        run: python merge.py raw "out/$DAY"
+
+      - name: Upload day file
+        uses: actions/upload-artifact@v4
+        with:
+          name: urgences-${{ env.DAY }}
+          path: out/
+          retention-days: 90
+
+      # only runs if everything above worked, so nothing gets lost
+      - name: Delete hourly artifacts
+        run: |
+          while read -r id name; do
+            gh api -X DELETE "repos/$REPO/actions/artifacts/$id" && echo "deleted $name"
+          done < list.txt

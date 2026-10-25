@@ -1,0 +1,51 @@
+name: Download Québec ER data
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour at :17 UTC (runs can start a bit late)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # for the keepalive commit
+
+concurrency:
+  group: download-urgences
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download
+        run: python download.py
+
+      - name: Artifact name
+        id: meta
+        run: echo "name=hour-$(TZ=America/Montreal date +%Y-%m-%d-%H%M)" >> "$GITHUB_OUTPUT"
+
+      # only kept until daily.yml merges them into the day's file and deletes them
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.name }}
+          path: out/
+          retention-days: 7
+
+      # scheduled workflows get disabled after 60 days without a commit,
+      # so push a small commit once a week (Sunday 03 UTC run)
+      - name: Keepalive
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%u%H)" = "703" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            date -u +%FT%TZ > .keepalive
+            git add .keepalive && git commit -m "keepalive" && git push
+          fi
