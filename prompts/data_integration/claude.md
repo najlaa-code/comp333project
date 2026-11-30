@@ -31,7 +31,7 @@ After merging the datasets, four Montreal hospitals have no matching cumulative 
 Investigate ID formats, alternative identifiers, previous filtering conditions, and possible reporting differences. Depending on the findings, retain missing values, introduce missing indicators, or exclude the affected records.
 
 ## 3. Weather Integration 
-### -Data Standardization
+### -Date Standardization
 ### Prompt 
 The Hourly ER dataset contains hourly timestamps, while the Weather dataset contains daily observations. How can the different temporal granularities be handled when merging?
 
