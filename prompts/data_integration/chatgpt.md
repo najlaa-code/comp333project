@@ -37,7 +37,7 @@ After merging the datasets, four Montreal hospitals have no matching cumulative 
 Check whether the unmatched hospital IDs exist in the original Cumulative ER dataset across previous fiscal years. Retain the left join to preserve all hourly ER records, even when cumulative statistics are unavailable.
 
 ## 3. Weather Integration 
-### -Data Standardization
+### -Date Standardization
 ### Prompt 
 The Hourly ER dataset contains hourly timestamps, while the Weather dataset contains daily observations. How can the different temporal granularities be handled when merging?
 
