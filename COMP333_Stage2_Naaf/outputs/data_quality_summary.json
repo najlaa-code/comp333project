@@ -1,0 +1,115 @@
+{
+  "source_file": "data/integrated_er.csv",
+  "source_records": 28056,
+  "facilities": 21,
+  "source_period": [
+    "2026-09-02 06:00:00",
+    "2026-10-28 11:00:00"
+  ],
+  "missing_occupancy": 5383,
+  "missing_occupancy_pct": 19.19,
+  "fully_missing_facilities": [
+    "HÔPITAL DU SACRÉ-COEUR-DE-MONTRÉAL",
+    "HÔPITAL FLEURY",
+    "HÔPITAL JEAN-TALON",
+    "HÔPITAL EN SANTÉ MENTALE ALBERT-PRÉVOST"
+  ],
+  "negative_value_counts": {
+    "stretcher_occupancy_pct": 0,
+    "waiting": 0,
+    "present": 0
+  },
+  "negative_records_removed": 0,
+  "occupancy_above_100": 16219,
+  "iqr": {
+    "q1": 96.0,
+    "q3": 161.0,
+    "lower_bound": -1.5,
+    "upper_bound": 258.5,
+    "flagged_count": 110,
+    "flags_removed": 0
+  },
+  "at_23_snapshots": 1176,
+  "at_23_with_next_08_record": 1155,
+  "at_23_with_observed_next_08_label": 934,
+  "label_distribution": {
+    "1": 678,
+    "0": 256
+  },
+  "split_counts": {
+    "train": 560,
+    "validation": 170,
+    "test": 170,
+    "embargo": 34
+  },
+  "split_date_ranges": {
+    "train": [
+      "2026-09-02 23:00:00",
+      "2026-10-04 23:00:00"
+    ],
+    "validation": [
+      "2026-10-06 23:00:00",
+      "2026-10-15 23:00:00"
+    ],
+    "test": [
+      "2026-10-17 23:00:00",
+      "2026-10-26 23:00:00"
+    ]
+  },
+  "input_features": [
+    "facility_id",
+    "occupancy_23",
+    "waiting_23",
+    "present_23",
+    "weekday",
+    "day_sin",
+    "day_cos",
+    "month",
+    "temp_mean_prev_day",
+    "precip_prev_day",
+    "temp_max_prev_day"
+  ],
+  "ablations": {
+    "A_minimal": [
+      "occupancy_23",
+      "waiting_23",
+      "present_23"
+    ],
+    "B_time_features": [
+      "occupancy_23",
+      "waiting_23",
+      "present_23",
+      "day_sin",
+      "day_cos",
+      "month"
+    ],
+    "C_weather_lagged": [
+      "occupancy_23",
+      "waiting_23",
+      "present_23",
+      "day_sin",
+      "day_cos",
+      "month",
+      "temp_mean_prev_day",
+      "precip_prev_day",
+      "temp_max_prev_day"
+    ],
+    "D_hospital_encoding": [
+      "facility_id",
+      "occupancy_23",
+      "waiting_23",
+      "present_23",
+      "weekday",
+      "day_sin",
+      "day_cos",
+      "month",
+      "temp_mean_prev_day",
+      "precip_prev_day",
+      "temp_max_prev_day"
+    ]
+  },
+  "label": "overcrowded_next_08",
+  "metric": "F1 for overcrowded (positive) class; optional macro F1 and accuracy",
+  "no_future_features": "All 11 PM and earlier; prior-day weather only; no target or cumulative-period values",
+  "imputation_scaling_encoding": "To be learned inside train-only modeling pipelines, not on complete table"
+}

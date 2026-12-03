@@ -1,0 +1,65 @@
+column,missing_count,missing_pct
+Heat Deg Days Flag,28056,100.0
+Cool Deg Days Flag,28056,100.0
+Total Snow Flag,28056,100.0
+Snow on Grnd (cm),28056,100.0
+Data Quality,28056,100.0
+Max Temp Flag,28056,100.0
+Mean Temp Flag,28056,100.0
+Snow on Grnd Flag,28056,100.0
+Min Temp Flag,28056,100.0
+Total Precip Flag,25977,92.59
+Total Rain Flag,25977,92.59
+Dir of Max Gust Flag,17010,60.63
+Spd of Max Gust Flag,17010,60.63
+Dir of Max Gust (10s deg),11046,39.37
+Spd of Max Gust (km/h),11046,39.37
+stretcher_occupancy_pct,5383,19.19
+present,5383,19.19
+waiting,5383,19.19
+nb_usagers_sur_civiere_plus_24h,5344,19.05
+nb_visites_total,5344,19.05
+annee,5344,19.05
+cumul_periode,5344,19.05
+nb_usagers_pec_ambulatoire,5344,19.05
+dms_ambulatoire,5344,19.05
+nb_usagers_sante_mentale_amb,5344,19.05
+nb_usagers_75ans_et_plus_amb,5344,19.05
+nb_visites_ambulatoire,5344,19.05
+delai_pec_total,5344,19.05
+nb_usagers_pec_total,5344,19.05
+dms_total,5344,19.05
+nb_usagers_sante_mentale_total,5344,19.05
+nb_usagers_75ans_et_plus_total,5344,19.05
+nb_usagers_75ans_et_plus_civ,5344,19.05
+nb_usagers_sante_mentale_civ,5344,19.05
+nb_usagers_pec_sur_civiere,5344,19.05
+dms_sur_civiere,5344,19.05
+nb_visites_sur_civiere,5344,19.05
+delai_pec_ambulatoire,5344,19.05
+nb_usagers_sur_civiere_plus_48h,5344,19.05
+delai_pec_sur_civiere,5344,19.05
+establishment,0,0.0
+lng,0,0.0
+facility_name,0,0.0
+region_code,0,0.0
+lat,0,0.0
+address,0,0.0
+ts_local,0,0.0
+facility_id,0,0.0
+region_name,0,0.0
+slug,0,0.0
+Heat Deg Days (°C),0,0.0
+Min Temp (°C),0,0.0
+Longitude (x),0,0.0
+Latitude (y),0,0.0
+Station Name,0,0.0
+Climate ID,0,0.0
+date,0,0.0
+Mean Temp (°C),0,0.0
+Max Temp (°C),0,0.0
+Total Rain (mm),0,0.0
+Total Precip (mm),0,0.0
+Total Snow (cm),0,0.0
+Cool Deg Days (°C),0,0.0
+timestamp,0,0.0
