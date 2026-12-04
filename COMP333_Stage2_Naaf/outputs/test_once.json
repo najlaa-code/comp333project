@@ -1,0 +1,11 @@
+{
+  "selected_on_validation": "E. Facility as category",
+  "test_rows": 170,
+  "test_metrics": {
+    "positive_f1": 0.9528,
+    "macro_f1": 0.9066,
+    "accuracy": 0.9294,
+    "precision": 0.9237,
+    "recall": 0.9837
+  }
+}
