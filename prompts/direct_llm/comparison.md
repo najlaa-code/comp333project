@@ -1,18 +1,31 @@
-# Direct LLM vs trained model — short comparison
+# Direct LLM vs trained model — comparison
 
-## Verdict
-Neither direct LLM beat the trained Claude logistic (test Macro-F1 **0.923**). Direct Claude **0.849** edged persistence **0.836**; Direct ChatGPT **0.810** did not.
+## Protocol (handout Section 3)
+Each LLM received `train_val_with_target.csv` (**with** `overcrowded_next_08`) plus `test_features_only.csv` (170 rows, no target), then predicted the test rows. Labels in `_score_labels_only.csv` were used only for Macro-F1 scoring afterward.
 
-## Why the trained model wins
-Stage 3 showed most Macro-F1 lift came from `facility_id` one-hots. Direct LLMs only apply soft facility-type priors and otherwise behave like persistence + waiting heuristics — they miss hospital-specific base rates (e.g. Sainte-Justine never overcrowded on this test window despite high overnight occupancy).
+## LLMs
+| Run | Name / version |
+|---|---|
+| Direct Claude | Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05 |
+| Direct ChatGPT | GPT-5.6 via Cursor (`gpt-5.6-sol-high`), 2026-12-05 |
 
-## Failure modes
-| Pattern | Direct Claude | Direct ChatGPT |
-|---|---|---|
-| Always-1 collapse | No (127/170 ones) | No (116/170 ones) |
-| ≈ persistence | Yes (2 disagreements) | Closer but still persistence-like (9 disagreements) |
-| Pediatric FP (Sainte-Justine) | Heavy | Heavy |
-| Specialty / borderline FN | Some (Douglas, Notre-Dame, Verdun) | More FN overall |
+## Verdict (test Macro-F1)
+| method | test_macro_f1 |
+|---|---:|
+| Persistence | 0.836 |
+| Trained model (Claude logistic) | 0.923 |
+| Direct Claude | **0.932** |
+| Direct ChatGPT | **0.932** |
+
+**Both direct LLMs beat the trained model on this redo** after being given labeled train+val (facility-specific occupancy thresholds). Predictions matched each other on all 170 test rows.
+
+## Why this differs from the first attempt
+The first PR gave features-only / zero-shot heuristics and landed near persistence (Claude disagreed with `occupancy_23 > 100` on only 2 rows). With the target column available for analysis, both LLMs rediscovered strong facility base rates — the same signal that drives most of the trained logistic’s lift.
+
+## Failure modes (still)
+- Rules are essentially memorized facility thresholds from Sep–mid-Oct; fragile if hospital behavior shifts.
+- Both models produced identical test predictions here, so the two-LLM comparison does not diversify errors on this window.
+- Cursor workspace redo is weaker than a Claude/ChatGPT app upload for the dataset-awareness / verification story.
 
 ## Coverage
-Both prediction files have **170/170** rows joined on `facility_id` + `input_timestamp`. ChatGPT run used Cursor GPT as a stand-in because chatgpt.com required login; no rows dropped to truncation.
+Both prediction files: **170/170** joined on `facility_id` + `input_timestamp`.

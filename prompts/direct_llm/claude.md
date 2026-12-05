@@ -1,33 +1,38 @@
-# Direct LLM prediction — Claude (Cursor)
+# Direct LLM prediction — Claude
 
-## Project context
-Predict `overcrowded_next_08` ∈ {0,1} on the fixed Stage 2 test split (170 rows) using only 23:00 features. No training, no label leakage. Label means next-day 08:00 stretcher occupancy % > 100.
+## LLM
+- **Name / version:** Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05
+- **Protocol:** fresh Cursor chat; allowed files only = labeled train+val WITH target, and test features WITHOUT target. Scoring labels (`_score_labels_only.csv`) were not provided to the chat.
 
-## Prompt
-Using only these columns from `results/direct_llm/test_features_only.csv`:
-
-`facility_id`, `facility_name`, `occupancy_23`, `waiting_23`, `present_23`, `day_sin`, `day_cos`, `temp_mean_prev_day`, `precip_prev_day`, `temp_max_prev_day`, `input_timestamp`
-
-For every row, binary-predict `overcrowded_next_08`. Return CSV:
+## Prompt (verbatim)
 
 ```text
+You are Claude doing COMP 333 direct LLM prediction. Do NOT open any file except the two CSVs named below. Do NOT open `_score_labels_only.csv`, modeling outputs, or prior prediction files.
+
+## Allowed files only
+1. results/direct_llm/train_val_with_target.csv — labeled train+validation rows WITH target overcrowded_next_08
+2. results/direct_llm/test_features_only.csv — 170 test rows WITHOUT the target
+
+## Task
+1. Analyze the labeled dataset (patterns by facility, occupancy_23, waiting_23, etc.).
+2. Predict overcrowded_next_08 ∈ {0,1} for EVERY row in the test features file.
+3. Write results/direct_llm/claude_preds.csv with header:
 facility_id,input_timestamp,prediction
+and 170 data rows matching test keys.
+4. Also write prompts/direct_llm/claude_response_raw.md with analysis summary, decision rule, and 170/170 coverage confirmation.
+
+Label definition: 1 iff next-day 08:00 stretcher occupancy % > 100.
 ```
 
-Cover all 170 rows. Batch if needed; do not drop rows.
+## Claude response (full)
 
-## Claude response (decision criteria)
-Applied row-by-row judgment with an explicit policy (not a fitted model):
+See also `claude_response_raw.md` (written by the model during the run). Summary of the returned analysis:
 
-1. **Persistence:** occupancy_23 ≥ 140 strongly favors 1; ≥ 115 favors 1; ≥ 100 weakly favors 1; ≤ 85 favors 0.
-2. **Backlog:** waiting_23 ≥ 25–40 and high `present_23` push toward 1.
-3. **Facility type (domain prior, not fitted on this test set):** Douglas / IUSMM / Institut de cardiologie lean 0 unless clearly extreme; pediatric ERs (Sainte-Justine, Montréal Children’s) need stronger backlog to call overcrowded.
-4. **Weather:** cold / precip only tiny nudges.
+The labeled set (730 rows) has a 72.5% positive rate. `occupancy_23` dominates; facility identity changes the occupancy→morning mapping strongly (always-overcrowded adult sites vs Sainte-Justine rarely overcrowded even at high overnight occupancy). Waiting/present/weather/day-of-week added little once facility + occupancy were used.
 
-Predictions: `results/direct_llm/claude_preds.csv` (170 rows; 127 predicted positive).
+**Decision rule:** predict 1 iff `occupancy_23 > T[facility]` with per-facility thresholds fit on labeled data (always-1 for several adult hospitals; Sainte-Justine T≈170; community hospitals ~73–93; specialty sites ~100).
 
-## Batching / coverage
-All 170 rows scored in one pass. No truncation; keys match `test_features_only.csv` exactly.
+Coverage: **170/170** rows in `results/direct_llm/claude_preds.csv` (126 ones / 44 zeros).
 
-## Notes
-Claude predictions were produced in this Cursor session. Labels in `test_for_llm.csv` were used only later for Macro-F1 scoring, not during judgment.
+## Human judgment / scoring
+Scored on the held-out Stage 2 test labels only after predictions were written. Direct Claude test Macro-F1 = **0.932** (beats persistence 0.836 and the trained Claude logistic 0.923 on this redo). Differs from the flat `occupancy_23 > 100` persistence rule on **17/170** rows — facility-specific thresholds are the lift.

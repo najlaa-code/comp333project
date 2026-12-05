@@ -7,7 +7,8 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TEST_LABELED = Path(__file__).resolve().parent / "test_for_llm.csv"
+# Scoring labels only — never provide this file to the LLM chat.
+TEST_LABELED = Path(__file__).resolve().parent / "_score_labels_only.csv"
 CLAUDE_PREDS = Path(__file__).resolve().parent / "claude_preds.csv"
 CHATGPT_PREDS = Path(__file__).resolve().parent / "chatgpt_preds.csv"
 OUT_COMPARISON = Path(__file__).resolve().parent / "comparison.csv"

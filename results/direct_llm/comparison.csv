@@ -1,5 +1,5 @@
 method,test_macro_f1
 Persistence,0.836
 Trained model (Claude logistic),0.923
-Direct Claude,0.849
-Direct ChatGPT,0.810
+Direct Claude,0.932
+Direct ChatGPT,0.932
