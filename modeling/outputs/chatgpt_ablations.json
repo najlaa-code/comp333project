@@ -1,0 +1,16 @@
+{
+  "month_fixed_threshold_0.5": {
+    "C": 100.0,
+    "class_weight": "balanced",
+    "threshold": 0.5,
+    "validation_macro_f1": 0.9459,
+    "test_macro_f1": 0.9163
+  },
+  "no_month_tuned_threshold": {
+    "C": 1.0,
+    "class_weight": "none",
+    "threshold": 0.45,
+    "validation_macro_f1": 0.9518,
+    "test_macro_f1": 0.9066
+  }
+}

@@ -2,3 +2,4 @@ out/
 dataset/
 merged/
 __pycache__/
+.venv/

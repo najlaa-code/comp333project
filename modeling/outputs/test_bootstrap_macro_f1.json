@@ -1,0 +1,14 @@
+{
+  "persistence": {
+    "point": 0.8361,
+    "ci95_low": 0.7691,
+    "ci95_high": 0.8957,
+    "n_boot": 2000
+  },
+  "claude_logistic": {
+    "point": 0.9233,
+    "ci95_low": 0.8724,
+    "ci95_high": 0.963,
+    "n_boot": 2000
+  }
+}
