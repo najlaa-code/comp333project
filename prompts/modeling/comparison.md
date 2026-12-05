@@ -3,7 +3,7 @@
 ## LLMs
 | Role | Name / version |
 |---|---|
-| Claude plan | Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-04 |
+| Claude plan | Claude Opus 5.5 via Cursor (`claude-opus-5-5-high`), 2026-12-04 |
 | ChatGPT plan | GPT-5.6 via Cursor (`gpt-5.6-sol-high`), 2026-12-04 |
 
 ## Similarities

@@ -1,7 +1,7 @@
 # Modeling — Claude
 
 ## LLM
-- **Name / version:** Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-04
+- **Name / version:** Claude Opus 5.5 via Cursor (`claude-opus-5-5-high`), 2026-12-04
 - **Role:** Stage 3 modeling-plan consultation (advice only; no training in the chat)
 
 ## Project context
