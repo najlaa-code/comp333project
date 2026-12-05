@@ -29,3 +29,6 @@ Handout protocol: give the LLM the dataset **with** the target column (train+val
 - GPT-5.6 via Cursor (`gpt-5.6-sol-high`), 2026-12-05
 
 Chat records: `prompts/direct_llm/`.
+
+## Dataset-awareness check (handout §4)
+Both Cursor LLMs were asked whether they already knew this dataset, to describe a small schema sample, and to complete five masked rows. **Neither recognized a named benchmark**; fills were guesses (see `prompts/direct_llm/awareness_comparison.md`). Probe artifacts: `awareness_schema_sample.csv`, `awareness_probe_rows.csv`.

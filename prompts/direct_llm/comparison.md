@@ -29,3 +29,6 @@ The first PR gave features-only / zero-shot heuristics and landed near persisten
 
 ## Coverage
 Both prediction files: **170/170** joined on `facility_id` + `input_timestamp`.
+
+## Dataset-awareness (handout §4)
+See `awareness_comparison.md`. Neither LLM claimed prior knowledge of this curated dataset; row-completion was guessing (3/4 non-sample labels correct; Santa Cabrini missed).
