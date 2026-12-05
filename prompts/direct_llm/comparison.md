@@ -6,7 +6,7 @@ Each LLM received `train_val_with_target.csv` (**with** `overcrowded_next_08`) p
 ## LLMs
 | Run | Name / version |
 |---|---|
-| Direct Claude | Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05 |
+| Direct Claude | Claude Opus 5.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05 |
 | Direct ChatGPT | GPT-5.6 via Cursor (`gpt-5.6-sol-high`), 2026-12-05 |
 
 ## Verdict (test Macro-F1)
@@ -17,7 +17,7 @@ Each LLM received `train_val_with_target.csv` (**with** `overcrowded_next_08`) p
 | Direct Claude | **0.932** |
 | Direct ChatGPT | **0.932** |
 
-**Both direct LLMs beat the trained model on this redo** after being given labeled train+val (facility-specific occupancy thresholds). Predictions matched each other on all 170 test rows.
+Point estimates are slightly higher than the trained model (**0.932** vs **0.923**) after labeled train+val analysis (facility-specific occupancy thresholds), but the methods disagree on only **5/170** test rows (LLM right on 3, model on 2) — **net 1 row**, so in practice **tied**. Predictions matched each other on all 170 test rows.
 
 ## Why this differs from the first attempt
 The first PR gave features-only / zero-shot heuristics and landed near persistence (Claude disagreed with `occupancy_23 > 100` on only 2 rows). With the target column available for analysis, both LLMs rediscovered strong facility base rates — the same signal that drives most of the trained logistic’s lift.

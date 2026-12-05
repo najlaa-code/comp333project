@@ -1,7 +1,7 @@
 # Direct LLM prediction — Claude
 
 ## LLM
-- **Name / version:** Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05
+- **Name / version:** Claude Opus 5.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05
 - **Protocol:** fresh Cursor chat; allowed files only = labeled train+val WITH target, and test features WITHOUT target. Scoring labels (`_score_labels_only.csv`) were not provided to the chat.
 
 ## Prompt (verbatim)
@@ -35,4 +35,4 @@ The labeled set (730 rows) has a 72.5% positive rate. `occupancy_23` dominates; 
 Coverage: **170/170** rows in `results/direct_llm/claude_preds.csv` (126 ones / 44 zeros).
 
 ## Human judgment / scoring
-Scored on the held-out Stage 2 test labels only after predictions were written. Direct Claude test Macro-F1 = **0.932** (beats persistence 0.836 and the trained Claude logistic 0.923 on this redo). Differs from the flat `occupancy_23 > 100` persistence rule on **17/170** rows — facility-specific thresholds are the lift.
+Scored on the held-out Stage 2 test labels only after predictions were written. Direct Claude test Macro-F1 = **0.932** (persistence 0.836; trained logistic 0.923). Slightly higher than the trained model, but only a **net 1-row** difference on test (disagree on 5/170) — in practice **tied**. Differs from flat persistence on **17/170** rows — facility-specific thresholds are the lift vs persistence.

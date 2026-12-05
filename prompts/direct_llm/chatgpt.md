@@ -36,4 +36,4 @@ Labeled set: 730 rows, 17 facilities, 72.5% positive. Facility priors are strong
 Coverage: **170/170** rows in `results/direct_llm/chatgpt_preds.csv` (126 ones / 44 zeros).
 
 ## Human judgment / scoring
-Scored after the fact on Stage 2 test labels. Direct ChatGPT test Macro-F1 = **0.932** (same predictions as Direct Claude on this test window; also beats persistence 0.836 and trained logistic 0.923). Differs from persistence on **17/170** rows.
+Scored after the fact on Stage 2 test labels. Direct ChatGPT test Macro-F1 = **0.932** (same predictions as Direct Claude; persistence 0.836; trained logistic 0.923). Slightly higher point estimate than the trained model, but **net 1-row** difference on test — in practice **tied**. Differs from persistence on **17/170** rows.

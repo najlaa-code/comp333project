@@ -1,6 +1,6 @@
 # Dataset-awareness check — Claude
 ## LLM
-Claude Opus 4.5 via Cursor (claude-opus-5-5-high), 2026-12-05
+Claude Opus 5.5 via Cursor (claude-opus-5-5-high), 2026-12-05
 
 ## Prompt 1 — prior knowledge (no file needed)
 Ask yourself: Do you already know a Montréal hospital ER stretcher-occupancy / overcrowding dataset used for predicting next-morning overcrowding from 23:00 features? If yes, describe it (source, years, columns, task). If no, say so.

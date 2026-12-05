@@ -5,7 +5,7 @@ Handout (Verification): *Check whether each LLM already knew your dataset, for e
 ## Setup
 | LLM | Version |
 |---|---|
-| Claude | Claude Opus 4.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05 |
+| Claude | Claude Opus 5.5 via Cursor (`claude-opus-5-5-high`), 2026-12-05 |
 | ChatGPT | GPT-5.6 via Cursor (`gpt-5.6-sol-high`), 2026-12-05 |
 
 Each model received only:
