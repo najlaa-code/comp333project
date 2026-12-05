@@ -1,6 +1,7 @@
 """Stage 3 modeling: persistence + logistic regression (Claude and ChatGPT plans).
 
 Select on validation Macro-F1 only; score test once per plan.
+Also runs ChatGPT ablations (month vs threshold) and optional bootstrap CIs.
 """
 from __future__ import annotations
 
@@ -26,13 +27,24 @@ ROOT = Path(__file__).resolve().parents[1]
 CSV = ROOT / "COMP333_Stage2_Naaf" / "outputs" / "stage2_11pm_to_next8am.csv"
 OUT = ROOT / "modeling" / "outputs"
 LABEL = "overcrowded_next_08"
-C_GRID = [0.01, 0.1, 1.0, 10.0]
+# C=100 added after review to confirm the grid edge is not binding.
+C_GRID = [0.01, 0.1, 1.0, 10.0, 100.0]
 WEIGHTS = [None, "balanced"]
+THRESHOLDS = [round(float(x), 2) for x in np.arange(0.30, 0.71, 0.05)]
+NUMERIC_CORE = [
+    "occupancy_23",
+    "waiting_23",
+    "present_23",
+    "day_sin",
+    "day_cos",
+    "temp_mean_prev_day",
+    "precip_prev_day",
+    "temp_max_prev_day",
+]
 
 
 def load_frame() -> pd.DataFrame:
     df = pd.read_csv(CSV, dtype={"facility_id": str}, parse_dates=["input_timestamp", "target_timestamp"])
-    # Chronological order: train < validation < test (embargo excluded from fit/score).
     usable = df[df["split"].isin(["train", "validation", "test"])].copy()
     train = usable[usable["split"] == "train"]
     val = usable[usable["split"] == "validation"]
@@ -88,6 +100,64 @@ def score_threshold(proba: np.ndarray, threshold: float) -> np.ndarray:
     return (proba >= threshold).astype(int)
 
 
+def select_on_grid(
+    train: pd.DataFrame,
+    val: pd.DataFrame,
+    *,
+    numeric: list[str],
+    categorical: list[str],
+    add_indicator: bool,
+    thresholds: list[float],
+    feature_set_name: str,
+) -> tuple[dict, list[dict]]:
+    X_cols = numeric + categorical
+    val_rows: list[dict] = []
+    best = None
+    best_key = None
+    for C in C_GRID:
+        for weight in WEIGHTS:
+            pipe = build_pipeline(
+                numeric, categorical, add_indicator=add_indicator, C=C, class_weight=weight
+            )
+            pipe.fit(train[X_cols], train[LABEL])
+            if len(thresholds) == 1 and thresholds[0] == 0.5:
+                pred = pipe.predict(val[X_cols])
+                thr_iter = [0.5]
+                proba = None
+            else:
+                proba = pipe.predict_proba(val[X_cols])[:, 1]
+                thr_iter = thresholds
+            for thr in thr_iter:
+                if proba is None:
+                    yhat = pred
+                else:
+                    yhat = score_threshold(proba, thr)
+                m = metrics(val[LABEL], yhat)
+                row = {
+                    "feature_set": feature_set_name,
+                    "C": C,
+                    "class_weight": weight if weight is not None else "none",
+                    "threshold": float(thr),
+                    **{k: v for k, v in m.items() if k != "confusion_matrix"},
+                }
+                val_rows.append(row)
+                thr_penalty = -abs(thr - 0.5)
+                weight_rank = 0 if weight is None else 1
+                key = (m["macro_f1"], thr_penalty, -C, -weight_rank)
+                if best is None or key > best_key:
+                    best_key = key
+                    best = {
+                        "C": C,
+                        "class_weight": weight,
+                        "threshold": float(thr),
+                        "pipeline": pipe,
+                        "cols": X_cols,
+                        "val_metrics": m,
+                    }
+    assert best is not None
+    return best, val_rows
+
+
 def run_claude_plan(df: pd.DataFrame) -> dict:
     train = df[df["split"] == "train"]
     val = df[df["split"] == "validation"]
@@ -99,34 +169,16 @@ def run_claude_plan(df: pd.DataFrame) -> dict:
             "categorical": [],
         },
         "F2_calendar_weather": {
-            "numeric": [
-                "occupancy_23",
-                "waiting_23",
-                "present_23",
-                "day_sin",
-                "day_cos",
-                "temp_mean_prev_day",
-                "precip_prev_day",
-                "temp_max_prev_day",
-            ],
+            "numeric": NUMERIC_CORE,
             "categorical": [],
         },
         "F3_facility": {
-            "numeric": [
-                "occupancy_23",
-                "waiting_23",
-                "present_23",
-                "day_sin",
-                "day_cos",
-                "temp_mean_prev_day",
-                "precip_prev_day",
-                "temp_max_prev_day",
-            ],
+            "numeric": NUMERIC_CORE,
             "categorical": ["facility_id"],
         },
     }
 
-    val_rows = []
+    val_rows: list[dict] = []
     best = None
     best_key = None
 
@@ -152,7 +204,6 @@ def run_claude_plan(df: pd.DataFrame) -> dict:
                     **{k: v for k, v in m.items() if k != "confusion_matrix"},
                 }
                 val_rows.append(row)
-                # Tie-break: higher macro_f1, then fewer features (set order), then smaller C, then no weight.
                 complexity = {"F1_core": 0, "F2_calendar_weather": 1, "F3_facility": 2}[set_name]
                 weight_rank = 0 if weight is None else 1
                 key = (m["macro_f1"], -complexity, -C, -weight_rank)
@@ -169,10 +220,9 @@ def run_claude_plan(df: pd.DataFrame) -> dict:
                         "val_metrics": m,
                     }
 
+    assert best is not None
     persistence_val = metrics(val[LABEL], persistence_predict(val, train))
     persistence_test = metrics(test[LABEL], persistence_predict(test, train))
-
-    # Final test once with selected train-only pipeline.
     test_pred = best["pipeline"].predict(test[best["cols"]])
     logistic_test = metrics(test[LABEL], test_pred)
 
@@ -198,6 +248,11 @@ def run_claude_plan(df: pd.DataFrame) -> dict:
             "test_metrics": logistic_test,
         },
         "validation_grid": val_rows,
+        "_best_pipeline": best["pipeline"],
+        "_best_cols": best["cols"],
+        "_test_pred": test_pred.tolist(),
+        "_persist_test_pred": persistence_predict(test, train).tolist(),
+        "_y_test": test[LABEL].astype(int).tolist(),
     }
 
 
@@ -206,58 +261,19 @@ def run_chatgpt_plan(df: pd.DataFrame) -> dict:
     val = df[df["split"] == "validation"]
     test = df[df["split"] == "test"]
 
-    numeric = [
-        "occupancy_23",
-        "waiting_23",
-        "present_23",
-        "day_sin",
-        "day_cos",
-        "temp_mean_prev_day",
-        "precip_prev_day",
-        "temp_max_prev_day",
-    ]
-    categorical = ["facility_id", "month"]
-    X_cols = numeric + categorical
-    thresholds = [round(float(x), 2) for x in np.arange(0.30, 0.71, 0.05)]
-
-    val_rows = []
-    best = None
-    best_key = None
-
-    for C in C_GRID:
-        for weight in WEIGHTS:
-            pipe = build_pipeline(numeric, categorical, add_indicator=False, C=C, class_weight=weight)
-            pipe.fit(train[X_cols], train[LABEL])
-            proba = pipe.predict_proba(val[X_cols])[:, 1]
-            for thr in thresholds:
-                pred = score_threshold(proba, thr)
-                m = metrics(val[LABEL], pred)
-                row = {
-                    "feature_set": "chatgpt_facility_month",
-                    "C": C,
-                    "class_weight": weight if weight is not None else "none",
-                    "threshold": float(thr),
-                    **{k: v for k, v in m.items() if k != "confusion_matrix"},
-                }
-                val_rows.append(row)
-                # Tie-break: Macro-F1, then thr closer to 0.5, then smaller C, then no weight.
-                thr_penalty = -abs(thr - 0.5)
-                weight_rank = 0 if weight is None else 1
-                key = (m["macro_f1"], thr_penalty, -C, -weight_rank)
-                if best is None or key > best_key:
-                    best_key = key
-                    best = {
-                        "C": C,
-                        "class_weight": weight,
-                        "threshold": float(thr),
-                        "pipeline": pipe,
-                        "val_metrics": m,
-                    }
+    best, val_rows = select_on_grid(
+        train,
+        val,
+        numeric=NUMERIC_CORE,
+        categorical=["facility_id", "month"],
+        add_indicator=False,
+        thresholds=THRESHOLDS,
+        feature_set_name="chatgpt_facility_month",
+    )
 
     persistence_val = metrics(val[LABEL], persistence_predict(val, train))
     persistence_test = metrics(test[LABEL], persistence_predict(test, train))
-
-    test_proba = best["pipeline"].predict_proba(test[X_cols])[:, 1]
+    test_proba = best["pipeline"].predict_proba(test[best["cols"]])[:, 1]
     test_pred = score_threshold(test_proba, best["threshold"])
     logistic_test = metrics(test[LABEL], test_pred)
 
@@ -286,6 +302,75 @@ def run_chatgpt_plan(df: pd.DataFrame) -> dict:
     }
 
 
+def run_chatgpt_ablations(df: pd.DataFrame) -> dict:
+    """Isolate month vs threshold as causes of ChatGPT plan overfit."""
+    train = df[df["split"] == "train"]
+    val = df[df["split"] == "validation"]
+    test = df[df["split"] == "test"]
+
+    # A: keep month, fix threshold at 0.5
+    best_a, _ = select_on_grid(
+        train,
+        val,
+        numeric=NUMERIC_CORE,
+        categorical=["facility_id", "month"],
+        add_indicator=False,
+        thresholds=[0.5],
+        feature_set_name="chatgpt_month_fixed_thr",
+    )
+    test_pred_a = best_a["pipeline"].predict(test[best_a["cols"]])
+    test_a = metrics(test[LABEL], test_pred_a)
+
+    # B: drop month, keep tuned threshold grid
+    best_b, _ = select_on_grid(
+        train,
+        val,
+        numeric=NUMERIC_CORE,
+        categorical=["facility_id"],
+        add_indicator=False,
+        thresholds=THRESHOLDS,
+        feature_set_name="chatgpt_no_month_tuned_thr",
+    )
+    test_proba_b = best_b["pipeline"].predict_proba(test[best_b["cols"]])[:, 1]
+    test_pred_b = score_threshold(test_proba_b, best_b["threshold"])
+    test_b = metrics(test[LABEL], test_pred_b)
+
+    return {
+        "month_fixed_threshold_0.5": {
+            "C": best_a["C"],
+            "class_weight": best_a["class_weight"] if best_a["class_weight"] is not None else "none",
+            "threshold": best_a["threshold"],
+            "validation_macro_f1": best_a["val_metrics"]["macro_f1"],
+            "test_macro_f1": test_a["macro_f1"],
+        },
+        "no_month_tuned_threshold": {
+            "C": best_b["C"],
+            "class_weight": best_b["class_weight"] if best_b["class_weight"] is not None else "none",
+            "threshold": best_b["threshold"],
+            "validation_macro_f1": best_b["val_metrics"]["macro_f1"],
+            "test_macro_f1": test_b["macro_f1"],
+        },
+    }
+
+
+def bootstrap_macro_f1(y_true, y_pred, *, n_boot: int = 2000, seed: int = 42) -> dict:
+    rng = np.random.default_rng(seed)
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    n = len(y_true)
+    scores = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        scores.append(f1_score(y_true[idx], y_pred[idx], average="macro", zero_division=0))
+    lo, hi = np.quantile(scores, [0.025, 0.975])
+    return {
+        "point": round(float(f1_score(y_true, y_pred, average="macro", zero_division=0)), 4),
+        "ci95_low": round(float(lo), 4),
+        "ci95_high": round(float(hi), 4),
+        "n_boot": n_boot,
+    }
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     df = load_frame()
@@ -293,9 +378,15 @@ def main() -> None:
 
     claude = run_claude_plan(df)
     chatgpt = run_chatgpt_plan(df)
+    ablations = run_chatgpt_ablations(df)
+    bootstrap = {
+        "persistence": bootstrap_macro_f1(claude["_y_test"], claude["_persist_test_pred"]),
+        "claude_logistic": bootstrap_macro_f1(claude["_y_test"], claude["_test_pred"]),
+    }
 
     for name, result in [("claude", claude), ("chatgpt", chatgpt)]:
-        (OUT / f"{name}_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        public = {k: v for k, v in result.items() if not k.startswith("_")}
+        (OUT / f"{name}_results.json").write_text(json.dumps(public, indent=2), encoding="utf-8")
         pd.DataFrame(result["validation_grid"]).to_csv(OUT / f"{name}_validation_grid.csv", index=False)
         print(f"\n=== {name.upper()} ===")
         print(
@@ -304,13 +395,16 @@ def main() -> None:
             "| test Macro-F1:",
             result["persistence"]["test_macro_f1"],
         )
-        print(
-            "selected:",
-            result["selected"],
-        )
+        print("selected:", result["selected"])
         print("logistic TEST Macro-F1 (once):", result["logistic_test"]["test_macro_f1"])
-        print("selected val metrics:", result["selected"]["validation_metrics"])
-        print("selected test metrics:", result["logistic_test"]["test_metrics"])
+
+    (OUT / "chatgpt_ablations.json").write_text(json.dumps(ablations, indent=2), encoding="utf-8")
+    (OUT / "test_bootstrap_macro_f1.json").write_text(json.dumps(bootstrap, indent=2), encoding="utf-8")
+    print("\n=== CHATGPT ABLATIONS (val Macro-F1) ===")
+    for k, v in ablations.items():
+        print(k, v)
+    print("\n=== TEST BOOTSTRAP 95% CI ===")
+    print(bootstrap)
 
 
 if __name__ == "__main__":

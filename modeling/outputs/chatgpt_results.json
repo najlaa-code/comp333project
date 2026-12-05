@@ -875,6 +875,204 @@
       "accuracy": 0.9471,
       "precision": 0.9837,
       "recall": 0.9453
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.3,
+      "macro_f1": 0.9518,
+      "positive_f1": 0.9767,
+      "accuracy": 0.9647,
+      "precision": 0.9692,
+      "recall": 0.9844
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.35,
+      "macro_f1": 0.9442,
+      "positive_f1": 0.9728,
+      "accuracy": 0.9588,
+      "precision": 0.969,
+      "recall": 0.9766
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.4,
+      "macro_f1": 0.9368,
+      "positive_f1": 0.9688,
+      "accuracy": 0.9529,
+      "precision": 0.9688,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.45,
+      "macro_f1": 0.9368,
+      "positive_f1": 0.9688,
+      "accuracy": 0.9529,
+      "precision": 0.9688,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.5,
+      "macro_f1": 0.9368,
+      "positive_f1": 0.9688,
+      "accuracy": 0.9529,
+      "precision": 0.9688,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.55,
+      "macro_f1": 0.9451,
+      "positive_f1": 0.9725,
+      "accuracy": 0.9588,
+      "precision": 0.9764,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.6,
+      "macro_f1": 0.9451,
+      "positive_f1": 0.9725,
+      "accuracy": 0.9588,
+      "precision": 0.9764,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.65,
+      "macro_f1": 0.9533,
+      "positive_f1": 0.9764,
+      "accuracy": 0.9647,
+      "precision": 0.9841,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "none",
+      "threshold": 0.7,
+      "macro_f1": 0.9459,
+      "positive_f1": 0.9723,
+      "accuracy": 0.9588,
+      "precision": 0.984,
+      "recall": 0.9609
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.3,
+      "macro_f1": 0.9368,
+      "positive_f1": 0.9688,
+      "accuracy": 0.9529,
+      "precision": 0.9688,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.35,
+      "macro_f1": 0.9451,
+      "positive_f1": 0.9725,
+      "accuracy": 0.9588,
+      "precision": 0.9764,
+      "recall": 0.9688
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.4,
+      "macro_f1": 0.9377,
+      "positive_f1": 0.9685,
+      "accuracy": 0.9529,
+      "precision": 0.9762,
+      "recall": 0.9609
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.45,
+      "macro_f1": 0.9459,
+      "positive_f1": 0.9723,
+      "accuracy": 0.9588,
+      "precision": 0.984,
+      "recall": 0.9609
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.5,
+      "macro_f1": 0.9459,
+      "positive_f1": 0.9723,
+      "accuracy": 0.9588,
+      "precision": 0.984,
+      "recall": 0.9609
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.55,
+      "macro_f1": 0.9387,
+      "positive_f1": 0.9683,
+      "accuracy": 0.9529,
+      "precision": 0.9839,
+      "recall": 0.9531
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.6,
+      "macro_f1": 0.9315,
+      "positive_f1": 0.9641,
+      "accuracy": 0.9471,
+      "precision": 0.9837,
+      "recall": 0.9453
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.65,
+      "macro_f1": 0.9315,
+      "positive_f1": 0.9641,
+      "accuracy": 0.9471,
+      "precision": 0.9837,
+      "recall": 0.9453
+    },
+    {
+      "feature_set": "chatgpt_facility_month",
+      "C": 100.0,
+      "class_weight": "balanced",
+      "threshold": 0.7,
+      "macro_f1": 0.9315,
+      "positive_f1": 0.9641,
+      "accuracy": 0.9471,
+      "precision": 0.9837,
+      "recall": 0.9453
     }
   ]
 }
