@@ -6,9 +6,9 @@
 
 ## 1. Consultations actually performed
 
-**ChatGPT:** The preserved original conversation request was short (`do it`) after discussing a Stage 2 preparation pipeline. The original repository log records ChatGPT's implemented recommendations and checks; see `COMP333_Stage2_Naaf/prompts/stage2_llm_record.md`. We did not invent a more detailed original prompt.  
+**ChatGPT:** The initial Stage 2 implementation involved an earlier ChatGPT consultation, documented in `../stage2_llm_record.md`. Five additional consultations were subsequently completed covering missing-value handling, outlier detection, feature transformation, leakage prevention, and feature selection. The actual prompts, response summaries, verification findings, and decisions are documented in `chatgpt_prompts_and_responses.md`.
 
-**Claude:** A subsequent consultation asked for missing-value handling, outlier detection, feature transformations, leakage prevention, and ways to validate recommendations. The full supplied response is copied verbatim into `claude_response_raw.md`. The suggested Claude prompt is archived in `consultation_provenance.md`, but its exact wording should be confirmed against the Claude chat before it is presented as a verbatim submitted prompt.
+**Claude:** A separate consultation covered missing-value handling, outlier detection, feature transformation, leakage prevention, and validation strategies. The original submitted prompt is preserved in `claude_prompt_raw.md`, and Claude's complete response is preserved in `claude_response_raw.md`. Recommendations were evaluated against the dataset before being accepted or rejected.
 
 ## 2. Comparison and decisions
 
