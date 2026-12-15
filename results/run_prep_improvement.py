@@ -74,6 +74,7 @@ def build_pairs_from_integrated(*, drop_negatives: bool) -> pd.DataFrame:
     labelled["day_of_week"] = labelled["input_timestamp"].dt.day_of_week.astype(int)
     labelled["day_sin"] = np.sin(2 * np.pi * labelled["day_of_week"] / 7)
     labelled["day_cos"] = np.cos(2 * np.pi * labelled["day_of_week"] / 7)
+    labelled["month"] = labelled["input_timestamp"].dt.month.astype(int)
 
     weather_columns = {
         "Mean Temp (°C)": "temp_mean_prev_day",
@@ -183,38 +184,27 @@ def main() -> None:
         clean_train, clean_test, CORE, [], add_indicator=True, scale=False
     )
 
-    # 3) Transformation — derived calendar/weather + scaling + facility_id one-hot.
-    transform_numeric = CORE + CAL_WEATHER
-    transformation = macro_f1(
-        clean_train,
-        clean_test,
-        transform_numeric,
-        ["facility_id"],
-        add_indicator=True,
-        scale=True,
-    )
+    # 3) Transformation: all 10 Stage 2 features (+ day_sin/day_cos/month, prior-day weather,
+    #    StandardScaler, facility_id one-hot)
+    transform_numeric = CORE + CAL_WEATHER + ["month"]
+    transformation = macro_f1(clean_train, clean_test, transform_numeric, ["facility_id"],
+                              add_indicator=True, scale=True)
 
-    # 4) Feature selection — choose best subset on validation Macro-F1.
-    candidates = {
-        "core": (CORE, [], True, True),
-        "core_calendar_weather": (CORE + CAL_WEATHER, [], True, True),
-        "core_calendar_weather_facility": (CORE + CAL_WEATHER, ["facility_id"], True, True),
+    # 4) Feature selection: decided before looking at test (both LLMs, rolling-origin CV,
+    #    Stage 3 ablation). month is October in all val/test rows and constant in every CV
+    #    training window, so its gain can't be verified. At C=10 the 4- and 9-feature sets
+    #    tie, so drop month only and keep the Stage 3 final 9 features.
+    selected_name = "drop_month (9 features, Stage 3 final)"
+    sel_nums, sel_cats = CORE + CAL_WEATHER, ["facility_id"]
+    reference_sets = {
+        "all 10 (with month)": (CORE + CAL_WEATHER + ["month"], ["facility_id"]),
+        selected_name: (sel_nums, sel_cats),
+        "4 features (Claude's pick)": (CORE, ["facility_id"]),
     }
-    val_scores = {}
-    for name, (nums, cats, ind, scale) in candidates.items():
-        val_scores[name] = macro_f1(
-            clean_train, clean_val, nums, cats, add_indicator=ind, scale=scale
-        )
-    selected_name = max(val_scores, key=val_scores.get)
-    sel_nums, sel_cats, sel_ind, sel_scale = candidates[selected_name]
-    feature_selection = macro_f1(
-        clean_train,
-        clean_test,
-        sel_nums,
-        sel_cats,
-        add_indicator=sel_ind,
-        scale=sel_scale,
-    )
+    val_scores = {n: macro_f1(clean_train, clean_val, a, b, add_indicator=True, scale=True)
+                  for n, (a, b) in reference_sets.items()}
+    feature_selection = macro_f1(clean_train, clean_test, sel_nums, sel_cats,
+                                 add_indicator=True, scale=True)
 
     scores = {
         "Baseline": baseline,

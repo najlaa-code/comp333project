@@ -90,3 +90,14 @@ Yes. ChatGPT supplied the L1 and ablation experiments; Claude supplied the persi
 ## Passed on to other stages
 - **Alex (modeling):** L1 with C=1 had the lowest CV log-loss of all runs (0.144). Worth testing C and the penalty type in modeling. Both LLMs suggested tuning the 0.5 threshold inside CV, not on validation.
 - **Justin (verification):** both LLMs suggested per-hospital macro-F1 and a day-level block bootstrap. Claude suggested a McNemar test between the full and selected models.
+
+## 7. Update after Stage 3 (final model C=10)
+
+Stage 3 chose logistic regression with C=10. Our results above used C=1, so we re-ran both feature sets with the final settings:
+
+| Feature set (C=10) | Val | CV | Test |
+|---|---|---|---|
+| 4 features | 0.932 | 0.923 | 0.924 |
+| 9 features (no month) | 0.945 | 0.925 | 0.923 |
+
+At C=10 they tie, so our earlier 4-feature win depended on C=1. We corrected our own conclusion: what holds under both settings is dropping month. It is October in every validation and test row and constant in every CV training window, so it cannot be validated, and Stage 3's ablation reached the same conclusion. Final: 9 features, no month, matching the Stage 3 model. Effect: test 0.923 → 0.923 (Δ 0.000), validation 0.937 → 0.945 (+0.008). Same score with one fewer feature, and that feature would break on November data.
