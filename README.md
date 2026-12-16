@@ -49,7 +49,7 @@ _TODO: add student IDs if required._
 | Path | Contents |
 |---|---|
 | `data/` | raw sources (`raw/`, `archive/`) and the integrated dataset `integrated_er.csv` |
-| `prompts/` | all prompts and LLM responses, organized by stage and by LLM (`data_integration/`, `data_preparation/`, `modeling/`, `direct_llm/`). Cleaning and transformation prompts are in `COMP333_Stage2_Naaf/prompts/`. |
+| `prompts/` | all prompts and LLM responses, organized by stage and by LLM (`data_integration/`, `data_preparation/`, `modeling/`, `direct_llm/`, `final_pipeline/`). Cleaning and transformation prompts are in `COMP333_Stage2_Naaf/prompts/`. |
 | `notebooks/` | the final Colab notebook (`COMP333_Final_Pipeline.ipynb`) and the per-stage notebooks |
 | `results/` | the improvement table, the direct-LLM comparison, and the verification write-up |
 | `modeling/` | the Stage 3 grid search and model outputs |
