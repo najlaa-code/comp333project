@@ -4,7 +4,7 @@
 
 **Main metric.** Macro-F1, on a fixed chronological test set of 170 hospital-nights.
 
-**Colab (final pipeline):** https://colab.research.google.com/drive/1h2O2g2-CUhTTRP4w1a02jQiu0SNGiS_v (runs top to bottom; the first cell clones this repo for the data)
+**Colab (final pipeline):** https://colab.research.google.com/drive/1f48oA7g1tKez93MpCM3MIIdJUYBsKdyk (runs top to bottom; the first cell clones this repo for the data)
 A copy of the notebook is at [`notebooks/COMP333_Final_Pipeline.ipynb`](notebooks/COMP333_Final_Pipeline.ipynb).
 
 **Slides:** [`slides.pdf`](slides.pdf) _(TODO)_
