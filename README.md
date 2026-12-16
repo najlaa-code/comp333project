@@ -4,7 +4,7 @@
 
 **Main metric.** Macro-F1, on a fixed chronological test set of 170 hospital-nights.
 
-**Colab (final pipeline):** _TODO: add the Colab link_
+**Colab (final pipeline):** https://colab.research.google.com/drive/1h2O2g2-CUhTTRP4w1a02jQiu0SNGiS_v (runs top to bottom; the first cell clones this repo for the data)
 A copy of the notebook is at [`notebooks/COMP333_Final_Pipeline.ipynb`](notebooks/COMP333_Final_Pipeline.ipynb).
 
 **Slides:** [`slides.pdf`](slides.pdf) _(TODO)_
@@ -26,8 +26,9 @@ _TODO: add student IDs if required._
 
 | LLM | Version | Used for |
 |---|---|---|
-| Claude | Claude Opus 5.5 | integration review, cleaning/transformation, feature selection, modeling, direct prediction, dataset-awareness check |
+| Claude | Claude Opus 5.5 | integration review, cleaning/transformation, feature selection, modeling, direct prediction, dataset-awareness check, verification review |
 | ChatGPT | GPT-5.6 (`gpt-5.6-sol-high`), GPT-6 for feature selection | integration, cleaning/transformation, feature selection, modeling, direct prediction, dataset-awareness check |
+| Codex (OpenAI) | Luna 6 | verification review (second LLM, same prompt as Claude) |
 
 ## Results
 
@@ -40,16 +41,31 @@ _TODO: add student IDs if required._
 | Method (same 170-row test set) | Test Macro-F1 |
 |---|---:|
 | Persistence rule (`occupancy_23 > 100`) | 0.836 |
+| Usual-answer rule (each hospital's majority label in train) | 0.915 |
 | Final pipeline (logistic regression, 9 features) | 0.923 |
 | Direct LLM: Claude | 0.932 |
 | Direct LLM: ChatGPT | 0.932 |
+
+## Where to find the human judgment (per stage)
+
+Each stage records what we asked the LLMs, what they recommended, how we checked it, and what the team kept, rejected or changed.
+
+| Stage | LLMs | Human judgment (what we checked and decided) |
+|---|---|---|
+| 1. Data integration | ChatGPT, Claude | `prompts/data_integration/validation.md` ("Decision" under each check) and `comparison.md` (Claude's extra checks reviewed, not adopted; leakage risks deferred to preparation) |
+| 2a/2b. Cleaning + transformation | ChatGPT, Claude | `COMP333_Stage2_Naaf/prompts/stage2/stage2_comparison_and_validation.md` section 5 "Human judgment demonstrated" (e.g. rejected Claude's "3.7 years of daily data" reading; kept >100% as real, not an outlier; never imputed labels) and `stage2_llm_record.md` |
+| 2c. Feature selection | ChatGPT, Claude | `prompts/data_preparation/feature_selection_validation.md` section 3 "Where we corrected or rejected the LLMs" (7 decisions) and section 7 (team corrected its own 4-feature conclusion) |
+| 3. Modeling | ChatGPT, Claude | `prompts/modeling/comparison.md` (chose Claude's protocol, ablations) and `prompts/verification/human_judgment.md` decision 3 (choice re-justified without the test set) |
+| 4. Testing / verification | Claude, Codex | `prompts/verification/human_judgment.md` (5 decisions in Nicole's own words), `comparison.md` (what each LLM found or missed, checked against the data) |
+| Direct LLM prediction + dataset awareness | ChatGPT, Claude | `prompts/direct_llm/comparison.md` (tie, net 1 row; failure modes) and `awareness_comparison.md` (team conclusion: the LLMs did not know our dataset) |
+| Final notebook | Claude | `prompts/final_pipeline/claude.md` ("What we corrected": a bug and three unsupported claims) |
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `data/` | raw sources (`raw/`, `archive/`) and the integrated dataset `integrated_er.csv` |
-| `prompts/` | all prompts and LLM responses, organized by stage and by LLM (`data_integration/`, `data_preparation/`, `modeling/`, `direct_llm/`, `final_pipeline/`). Cleaning and transformation prompts are in `COMP333_Stage2_Naaf/prompts/`. |
+| `prompts/` | all prompts and LLM responses, organized by stage and by LLM (`data_integration/`, `data_preparation/`, `modeling/`, `direct_llm/`, `final_pipeline/`, `verification/`). Cleaning and transformation prompts are in `COMP333_Stage2_Naaf/prompts/`. |
 | `notebooks/` | the final Colab notebook (`COMP333_Final_Pipeline.ipynb`) and the per-stage notebooks |
 | `results/` | the improvement table, the direct-LLM comparison, and the verification write-up |
 | `modeling/` | the Stage 3 grid search and model outputs |
