@@ -53,7 +53,7 @@ Each stage records what we asked the LLMs, what they recommended, how we checked
 | Stage | LLMs | Human judgment (what we checked and decided) |
 |---|---|---|
 | 1. Data integration | ChatGPT, Claude | `prompts/data_integration/validation.md` ("Decision" under each check) and `comparison.md` (Claude's extra checks reviewed, not adopted; leakage risks deferred to preparation) |
-| 2a/2b. Cleaning + transformation | ChatGPT, Claude | `COMP333_Stage2_Naaf/prompts/stage2/stage2_comparison_and_validation.md` section 5 "Human judgment demonstrated" (e.g. rejected Claude's "3.7 years of daily data" reading; kept >100% as real, not an outlier; never imputed labels) and `stage2_llm_record.md` |
+| 2a/2b. Cleaning + transformation | ChatGPT, Claude | `COMP333_Stage2_Naaf/prompts/stage2/stage2_comparison_and_validation.md` section 5 "Human judgment demonstrated" (e.g. rejected Claude's "3.7 years of daily data" reading; kept >100% as real, not an outlier; never imputed labels) and `COMP333_Stage2_Naaf/prompts/stage2_llm_record.md` |
 | 2c. Feature selection | ChatGPT, Claude | `prompts/data_preparation/feature_selection_validation.md` section 3 "Where we corrected or rejected the LLMs" (7 decisions) and section 7 (team corrected its own 4-feature conclusion) |
 | 3. Modeling | ChatGPT, Claude | `prompts/modeling/comparison.md` (chose Claude's protocol, ablations) and `prompts/verification/human_judgment.md` decision 3 (choice re-justified without the test set) |
 | 4. Testing / verification | Claude, Codex | `prompts/verification/human_judgment.md` (5 decisions in Nicole's own words), `comparison.md` (what each LLM found or missed, checked against the data) |
