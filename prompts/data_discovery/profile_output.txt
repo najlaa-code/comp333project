@@ -1,0 +1,119 @@
+
+=== hourly ER archive (8 weeks): data/archive/er-hourly.csv
+size 21.28 MB | encoding read as utf-8 | rows 160,292 | cols 9
+  ts_local                                                text    blank   0.0%  unique   1336
+  facility_id                                             numeric blank   0.0%  unique    120  min 1.2476e+07  median 5.12282e+07  max 5.18488e+07
+  facility_name                                           text    blank   0.0%  unique    120
+  region_code                                             numeric blank   0.0%  unique     16  min 1  median 6  max 16
+  region_name                                             text    blank   0.0%  unique     16
+  slug                                                    text    blank   0.0%  unique    120
+  stretcher_occupancy_pct                                 numeric blank  10.8%  unique    269  min 0  median 88  max 350
+  waiting                                                 numeric blank  10.0%  unique    107  min 0  median 8  max 117
+  present                                                 numeric blank  10.0%  unique    203  min 0  median 21  max 214
+
+=== hourly ER snapshot (live feed, 1 hour): data/raw/hourly_er_nbpers_2026-10-29_1158.csv
+size 0.03 MB | encoding read as cp1252 | rows 137 | cols 17
+  RSS                                                     numeric blank   0.0%  unique     17  min 1  median 6  max 99
+  Region                                                  text    blank   0.0%  unique     17
+  Nom_etablissement                                       text    blank   0.0%  unique     31
+  Nom_installation                                        text    blank   0.0%  unique    122
+  No_permis_installation                                  numeric blank  12.4%  unique    121  min 1.2476e+07  median 5.12282e+07  max 5.18488e+07
+  Nombre_de_civieres_fonctionnelles                       mixed   blank   0.0%  unique     54  non-numeric values e.g. ["pas d'information disponible"]
+  Nombre_de_civieres_occupees                             mixed   blank   0.0%  unique     59  non-numeric values e.g. ["pas d'information disponible"]
+  Nombre_de_patients_sur_civiere_plus_de_24_heures        mixed   blank   0.0%  unique     36  non-numeric values e.g. ["pas d'information disponible"]
+  Nombre_de_patients_sur_civiere_plus_de_48_heures        mixed   blank   0.0%  unique     20  non-numeric values e.g. ["pas d'information disponible"]
+  Nombre_total_de_patients_presents_a_lurgence            mixed   blank   0.0%  unique     80  non-numeric values e.g. ["pas d'information disponible"]
+  Nombre_total_de_patients_en_attente_de_PEC              mixed   blank   0.0%  unique     46  non-numeric values e.g. ["pas d'information disponible"]
+  DMS_sur_civiere                                         mixed   blank   0.0%  unique    114  non-numeric values e.g. ["pas d'information disponible"]
+  DMS_ambulatoire                                         mixed   blank   0.0%  unique    117  non-numeric values e.g. ["pas d'information disponible"]
+  DMS_sur_civiere_horaire                                 text    blank   9.5%  unique    110
+  DMS_ambulatoire_horaire                                 text    blank   9.5%  unique    104
+  Heure_de_l'extraction_(image)                           text    blank   0.0%  unique      1
+  Mise_a_jour                                             text    blank   0.0%  unique      1
+
+=== facilities: data/archive/facilities.csv
+size 0.03 MB | encoding read as utf-8 | rows 120 | cols 9
+  id                                                      numeric blank   0.0%  unique    120  min 1.2476e+07  median 5.12282e+07  max 5.18488e+07
+  name                                                    text    blank   0.0%  unique    120
+  establishment                                           text    blank   0.0%  unique     29
+  region_code                                             numeric blank   0.0%  unique     16  min 1  median 6  max 16
+  region_name                                             text    blank   0.0%  unique     16
+  address                                                 text    blank   0.0%  unique    119
+  lat                                                     numeric blank   0.0%  unique    118  min 45.1263  median 46.4536  max 53.7918
+  lng                                                     numeric blank   0.0%  unique    120  min -79.4444  median -72.7332  max -57.2032
+  slug                                                    text    blank   0.0%  unique    120
+
+=== cumulative ER (fiscal periods): data/raw/cumulative_er.csv
+size 0.20 MB | encoding read as utf-8-sig | rows 787 | cols 27
+  annee                                                   text    blank   0.0%  unique      5
+  cumul_periode                                           numeric blank   0.0%  unique      1  min 5  median 5  max 5
+  rss                                                     numeric blank   0.0%  unique     17  min 1  median 6  max 99
+  region                                                  text    blank   0.0%  unique     17
+  nom_etablissement                                       text    blank   0.0%  unique     31
+  nom_installation                                        text    blank   0.0%  unique    123
+  no_permis_installation                                  numeric blank  27.8%  unique    121  min 1.2476e+07  median 5.12284e+07  max 5.18488e+07
+  nb_visites_total                                        numeric blank   0.0%  unique    691  min 211  median 14390  max 1.49608e+06
+  nb_usagers_75ans_et_plus_total                          numeric blank   0.0%  unique    660  min 0  median 2384  max 249848
+  nb_usagers_sante_mentale_total                          numeric blank   0.0%  unique    577  min 9  median 713  max 87302
+  dms_total                                               numeric blank   0.0%  unique    697  min 1.61125  median 7.39469  max 23.1059
+  nb_usagers_pec_total                                    numeric blank   0.0%  unique    691  min 211  median 11568  max 1.20465e+06
+  delai_pec_total                                         numeric blank   0.0%  unique    697  min 0.327631  median 2.61412  max 7.40517
+  nb_visites_ambulatoire                                  numeric blank   0.0%  unique    677  min 211  median 9183  max 1.00733e+06
+  nb_usagers_75ans_et_plus_amb                            numeric blank   0.0%  unique    588  min 0  median 861  max 97243
+  nb_usagers_sante_mentale_amb                            numeric blank   0.0%  unique    472  min 9  median 258  max 34048
+  dms_ambulatoire                                         numeric blank   0.0%  unique    697  min 1.31606  median 4.40126  max 13.9237
+  nb_usagers_pec_ambulatoire                              numeric blank   0.0%  unique    676  min 211  median 6222  max 721580
+  delai_pec_ambulatoire                                   numeric blank   0.0%  unique    697  min 0.399169  median 3.06192  max 8.34811
+  nb_visites_sur_civiere                                  numeric blank   0.0%  unique    669  min 0  median 4856  max 488745
+  nb_usagers_sur_civiere_plus_24h                         numeric blank   0.0%  unique    555  min 0  median 731  max 102493
+  nb_usagers_sur_civiere_plus_48h                         numeric blank   0.0%  unique    368  min 0  median 84  max 29256
+  dms_sur_civiere                                         numeric blank   0.1%  unique    697  min 2.139  median 14.2889  max 37.1691
+  nb_usagers_pec_sur_civiere                              numeric blank   0.0%  unique    679  min 0  median 4833  max 483071
+  delai_pec_sur_civiere                                   numeric blank   0.1%  unique    697  min 0.237918  median 1.72502  max 6.8479
+  nb_usagers_75ans_et_plus_civ                            numeric blank   0.0%  unique    612  min 0  median 1481  max 152605
+  nb_usagers_sante_mentale_civ                            numeric blank   0.0%  unique    520  min 0  median 390  max 53273
+
+=== weather 2026: data/raw/weather_daily_51157_2026.csv
+size 0.06 MB | encoding read as utf-8-sig | rows 365 | cols 31
+  Longitude (x)                                           numeric blank   0.0%  unique      1  min -73.74  median -73.74  max -73.74
+  Latitude (y)                                            numeric blank   0.0%  unique      1  min 45.47  median 45.47  max 45.47
+  Station Name                                            text    blank   0.0%  unique      1
+  Climate ID                                              numeric blank   0.0%  unique      1  min 7.02525e+06  median 7.02525e+06  max 7.02525e+06
+  Date/Time                                               text    blank   0.0%  unique    365
+  Year                                                    numeric blank   0.0%  unique      1  min 2026  median 2026  max 2026
+  Month                                                   numeric blank   0.0%  unique     12  min 1  median 7  max 12
+  Day                                                     numeric blank   0.0%  unique     31  min 1  median 16  max 31
+  Data Quality                                            text    blank 100.0%  unique      1
+  Max Temp (°C)                                           numeric blank  18.6%  unique    212  min -20.4  median 17.2  max 32.5
+  Max Temp Flag                                           text    blank  98.9%  unique      2
+  Min Temp (°C)                                           numeric blank  18.6%  unique    208  min -25.1  median 6.5  max 22.8
+  Min Temp Flag                                           text    blank  98.9%  unique      2
+  Mean Temp (°C)                                          numeric blank  18.6%  unique    213  min -22.8  median 12.2  max 27.4
+  Mean Temp Flag                                          text    blank  98.9%  unique      2
+  Heat Deg Days (°C)                                      numeric blank  18.6%  unique    160  min 0  median 5.8  max 40.8
+  Heat Deg Days Flag                                      text    blank  98.9%  unique      2
+  Cool Deg Days (°C)                                      numeric blank  18.6%  unique     55  min 0  median 0  max 9.4
+  Cool Deg Days Flag                                      text    blank  98.9%  unique      2
+  Total Rain (mm)                                         numeric blank  17.8%  unique     75  min 0  median 0  max 52.4
+  Total Rain Flag                                         text    blank  92.9%  unique      3
+  Total Snow (cm)                                         numeric blank  17.8%  unique     28  min 0  median 0  max 11.2
+  Total Snow Flag                                         text    blank  94.2%  unique      2
+  Total Precip (mm)                                       numeric blank  17.8%  unique     83  min 0  median 0  max 52.4
+  Total Precip Flag                                       text    blank  88.5%  unique      3
+  Snow on Grnd (cm)                                       numeric blank  75.3%  unique     18  min 0  median 8  max 20
+  Snow on Grnd Flag                                       text    blank  95.3%  unique      3
+  Dir of Max Gust (10s deg)                               numeric blank  40.8%  unique     36  min 1  median 24  max 36
+  Dir of Max Gust Flag                                    text    blank  77.0%  unique      2
+  Spd of Max Gust (km/h)                                  numeric blank  40.8%  unique     26  min 32  median 45  max 96
+  Spd of Max Gust Flag                                    text    blank  77.0%  unique      2
+
+=== Key facts for the prediction task
+archive time range: 2026-09-02 06:00:00 -> 2026-10-28 11:00:00 | distinct hours: 1336
+facilities in archive: 120 | Montréal (region 06): 21
+duplicate (facility_id, ts_local) rows: 0
+occupancy missing: all 10.8% | Montréal 19.2%
+occupancy >100%: all 35.3% of readings | Montréal 57.8%; max 350
+Montréal ERs with NO occupancy readings: ['HÔPITAL DU SACRÉ-COEUR-DE-MONTRÉAL', 'HÔPITAL EN SANTÉ MENTALE ALBERT-PRÉVOST', 'HÔPITAL FLEURY', 'HÔPITAL JEAN-TALON']
+live snapshot: distinct extraction hours: 1 | aggregate 'Total' rows: 16
+cumulative: fiscal years ['2022-2023', '2023-2024', '2024-2025', '2025-2026', '2026-2027'] | periods ['5'] | 'Total' rows: 219
+archive facility_ids found in facilities.csv: 100.0%

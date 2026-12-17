@@ -26,9 +26,9 @@ _TODO: add student IDs if required._
 
 | LLM | Version | Used for |
 |---|---|---|
-| Claude | Claude Opus 5.5 | integration review, cleaning/transformation, feature selection, modeling, direct prediction, dataset-awareness check, verification review |
+| Claude | Claude Opus 5.5 | data discovery, integration review, cleaning/transformation, feature selection, modeling, direct prediction, dataset-awareness check, verification review |
 | ChatGPT | GPT-5.6 (`gpt-5.6-sol-high`), GPT-6 for feature selection | integration, cleaning/transformation, feature selection, modeling, direct prediction, dataset-awareness check |
-| Codex (OpenAI) | Luna 6 | verification review (second LLM, same prompt as Claude) |
+| Codex (OpenAI) | Luna 6 | data discovery and verification review (second LLM, same prompt as Claude) |
 
 ## Results
 
@@ -46,12 +46,15 @@ _TODO: add student IDs if required._
 | Direct LLM: Claude | 0.932 |
 | Direct LLM: ChatGPT | 0.932 |
 
+**Two-LLM comparison, all stages in one table** (agreed / differed / who was right / measured gain): [`results/two_llm_comparison.md`](results/two_llm_comparison.md)
+
 ## Where to find the human judgment (per stage)
 
 Each stage records what we asked the LLMs, what they recommended, how we checked it, and what the team kept, rejected or changed.
 
 | Stage | LLMs | Human judgment (what we checked and decided) |
 |---|---|---|
+| 0. Data discovery | Claude, Codex | `prompts/data_discovery/validation.md` (28 LLM claims checked against the full files; where each LLM was wrong; 5 team decisions) and the dataset-awareness re-check in a fresh chat (`claude.md`, `codex.md`, prompt 1) |
 | 1. Data integration | ChatGPT, Claude | `prompts/data_integration/validation.md` ("Decision" under each check) and `comparison.md` (Claude's extra checks reviewed, not adopted; leakage risks deferred to preparation) |
 | 2a/2b. Cleaning + transformation | ChatGPT, Claude | `COMP333_Stage2_Naaf/prompts/stage2/stage2_comparison_and_validation.md` section 5 "Human judgment demonstrated" (e.g. rejected Claude's "3.7 years of daily data" reading; kept >100% as real, not an outlier; never imputed labels) and `COMP333_Stage2_Naaf/prompts/stage2_llm_record.md` |
 | 2c. Feature selection | ChatGPT, Claude | `prompts/data_preparation/feature_selection_validation.md` section 3 "Where we corrected or rejected the LLMs" (7 decisions) and section 7 (team corrected its own 4-feature conclusion) |
@@ -65,7 +68,7 @@ Each stage records what we asked the LLMs, what they recommended, how we checked
 | Path | Contents |
 |---|---|
 | `data/` | raw sources (`raw/`, `archive/`) and the integrated dataset `integrated_er.csv` |
-| `prompts/` | all prompts and LLM responses, organized by stage and by LLM (`data_integration/`, `data_preparation/`, `modeling/`, `direct_llm/`, `final_pipeline/`, `verification/`). Cleaning and transformation prompts are in `COMP333_Stage2_Naaf/prompts/`. |
+| `prompts/` | all prompts and LLM responses, organized by stage and by LLM (`data_discovery/`, `data_integration/`, `data_preparation/`, `modeling/`, `direct_llm/`, `final_pipeline/`, `verification/`). Cleaning and transformation prompts are in `COMP333_Stage2_Naaf/prompts/`. |
 | `notebooks/` | the final Colab notebook (`COMP333_Final_Pipeline.ipynb`) and the per-stage notebooks |
 | `results/` | the improvement table, the direct-LLM comparison, and the verification write-up |
 | `modeling/` | the Stage 3 grid search and model outputs |
