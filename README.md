@@ -18,7 +18,7 @@ A copy of the notebook is at [`notebooks/COMP333_Final_Pipeline.ipynb`](notebook
 | Najlaa Achouhal | Feature selection and the improvement table |
 | Justin Tran | Stage 3 modeling, and direct LLM prediction vs the trained model |
 | Alexane Dihua Masse (Alex) | Stage 4 verification |
-| Nicole Koran | Final pipeline notebook (Colab), README, and PR reviews |
+| Nicole Koran | Final pipeline notebook (Colab), README, and PR reviews, comparison review of different LLM for two stages |
 
 _TODO: add student IDs if required._
 
