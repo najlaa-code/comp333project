@@ -55,3 +55,6 @@ Most of the jump is **`facility_id`**, not weather or calendar. Keep F3 for thes
 
 ## Practical takeaway
 Report Claude F3 + persistence with an explicit facility caveat. Use test only to confirm. Document ChatGPT’s threshold grid as a failed idea that looked good on val and failed on test — without advertising the inflated val score.
+
+## Update after verification (2026-12-15, Nicole)
+The ablation table above also shows test scores, and our first write-up used ChatGPT's test 0.862 as part of the reason to reject its plan. The verification review (Claude + Codex) flagged that test should not drive a choice. We re-compared the two plans with time-based CV and **no test rows**: Claude's plan 0.911 (train) / 0.913 (train+val) vs ChatGPT's 0.896 / 0.903. The choice stays the same. Details: `prompts/verification/human_judgment.md` (decision 3), `prompts/verification/plans_cv.py`.

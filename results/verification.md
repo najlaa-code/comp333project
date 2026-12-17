@@ -87,9 +87,13 @@ number of records
 9                  10  
 16                 10  
 
-From the results above, we observed that the Macro-F1 strongly varies based on the hospital. 6/17 hospitals have a Macro-F1 lower than 0.50 which is a weak performance, while 9/17 hospitals have a perfect Macro-F1 of 1. Each hospital has the same number of records, so it is not a difference in number of records problem.
+**Correction after the 2-LLM verification review (Claude + Codex, human judgment by Nicole):** the "weak" / "perfect" reading above is misleading. Each hospital has only 10 test nights, so one wrong guess on a hospital's only quiet night drops its Macro-F1 to about 0.47, and every hospital that scored 1.0 had only one kind of night (always or never overcrowded). Counting **mistakes out of 10** instead:
 
-The worst performing hospital is HÔPITAL DOUGLAS with a Macro-F1 score of 0.44.
+- The model's 10 test mistakes are spread across **8 of 17 hospitals, 1–2 each** (Montréal Children's 2, Douglas 2; Lachine, LaSalle, Verdun, Santa Cabrini, Notre-Dame, Sainte-Justine 1 each).
+- Hospitals that were always or never overcrowded were easy to get right (0 mistakes).
+- The model does not fail at any particular hospital.
+
+The corrected table (mistakes and overcrowded nights per hospital) is in `notebooks/COMP333_Final_Pipeline.ipynb`, section 4.2b. LLM records: `prompts/verification/`.
 
 - **Leakage checks:** 
 We performed multiple checks to ensure that future information was not used to make predictions in our model.
