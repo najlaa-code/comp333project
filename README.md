@@ -7,7 +7,7 @@
 **Colab (final pipeline):** https://colab.research.google.com/drive/1f48oA7g1tKez93MpCM3MIIdJUYBsKdyk (runs top to bottom; the first cell clones this repo for the data)
 A copy of the notebook is at [`notebooks/COMP333_Final_Pipeline.ipynb`](notebooks/COMP333_Final_Pipeline.ipynb).
 
-**Slides:** [`slides.pdf`](slides.pdf) _(TODO)_
+**Slides:** [`slides.pdf`](slides.pdf)
 
 ## Team
 
@@ -19,8 +19,6 @@ A copy of the notebook is at [`notebooks/COMP333_Final_Pipeline.ipynb`](notebook
 | Justin Tran | Stage 3 modeling, and direct LLM prediction vs the trained model |
 | Alexane Dihua Masse (Alex) | Stage 4 verification |
 | Nicole Koran | Final pipeline notebook (Colab), README, and PR reviews, comparison review of different LLM for two stages |
-
-_TODO: add student IDs if required._
 
 ## LLMs used
 
